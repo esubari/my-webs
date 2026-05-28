@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nafartec - Jasa Pembersih Kerak Elektronik</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    body {
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <header class="bg-blue-700 text-white py-10 shadow-md">
+    <div class="container mx-auto text-center px-4">
+      <h1 class="text-4xl font-bold tracking-tight mb-2">NAFARTEC</h1>
+      <p class="text-lg font-light text-blue-100">Solusi Profesional Pembersih Kerak & Oksidasi Komponen Elektronik</p>
+    </div>
+  </header>
+
+  <main class="container mx-auto my-10 px-4 max-w-2xl">
+    
+    <div class="bg-white p-6 rounded-lg shadow-sm mb-8 border-l-4 border-blue-600">
+      <h2 class="text-xl font-semibold text-gray-800 mb-2">Mengapa Memilih Nafartec?</h2>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Kerak, karat, dan cairan baterai yang bocor pada papan PCB atau komponen elektronik Anda bisa menyebabkan korsleting. Kami menggunakan cairan khusus non-konduktif dan teknik ultrasonik untuk mengembalikan performa gadget dan alat elektronik Anda seperti baru.
+      </p>
+    </div>
+
+    <div class="bg-white p-8 rounded-lg shadow-md">
+      <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Formulir Order Layanan</h3>
+      
+      <form id="formOrder" onsubmit="handleFormSubmit(this); return false;">
+        
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2" for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2" for="whatsapp">Nomor WhatsApp (Aktif)</label>
+          <input type="tel" id="whatsapp" name="whatsapp" placeholder="Contoh: 08123456789" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2" for="jenis_elektronik">Jenis Elektronik</label>
+          <select id="jenis_elektronik" name="jenis_elektronik" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">-- Pilih Jenis Alat --</option>
+            <option value="Smartphone / Tablet">Smartphone / Tablet</option>
+            <option value="Laptop / Mainboard PC">Laptop / Mainboard PC</option>
+            <option value="TV / Monitor">TV / Monitor</option>
+            <option value="Konsol Game (PS/Xbox/Switch)">Konsol Game (PS/Xbox/Switch)</option>
+            <option value="Alat Rumah Tangga / PCB AC / Kulkas">Alat Rumah Tangga / PCB AC / Kulkas</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2" for="deskripsi">Deskripsi Kerak / Masalah Kondisi Barang</label>
+          <textarea id="deskripsi" name="deskripsi" rows="3" placeholder="Misal: Bekas terkena air laut, kerak putih di sela baterai, dll." required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-gray-700 font-medium mb-2" for="alamat">Alamat Lengkap (Untuk Penjemputan/Pengiriman)</label>
+          <textarea id="alamat" name="alamat" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <button type="submit" id="btnSubmit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md transition duration-200 cursor-pointer text-center">
+          Kirim Permintaan Service
+        </button>
+      </form>
+
+      <div id="notifikasi" class="mt-4 p-4 rounded-md text-center hidden"></div>
+
+    </div>
+  </main>
+
+  <footer class="text-center py-6 text-gray-500 text-xs">
+    &copy; 2026 Nafartec Pembersih Elektronik. All Rights Reserved. Powered by Google Sheets.
+  </footer>
+
+  <script>
+    function handleFormSubmit(formObject) {
+      const btnSubmit = document.getElementById('btnSubmit');
+      const notifikasi = document.getElementById('notifikasi');
+      
+      // Mengubah state tombol menjadi loading
+      btnSubmit.disabled = true;
+      btnSubmit.innerText = "Sedang mengirim data...";
+      btnSubmit.className = "w-full bg-gray-400 text-white font-bold py-3 px-4 rounded-md cursor-not-allowed text-center";
+      
+      notifikasi.classList.add('hidden');
+
+      // Memanggil fungsi backend di setup.gs
+      google.script.run
+        .withSuccessHandler(function(respons) {
+          notifikasi.classList.remove('hidden');
+          if(respons.status === "sukses") {
+            notifikasi.className = "mt-4 p-4 rounded-md text-center bg-green-100 text-green-700 font-medium";
+            notifikasi.innerText = respons.pesan;
+            formObject.reset(); // Mengosongkan form kembali
+          } else {
+            notifikasi.className = "mt-4 p-4 rounded-md text-center bg-red-100 text-red-700 font-medium";
+            notifikasi.innerText = respons.pesan;
+          }
+          
+          // Mengembalikan tombol semula
+          btnSubmit.disabled = false;
+          btnSubmit.innerText = "Kirim Permintaan Service";
+          btnSubmit.className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md transition duration-200 cursor-pointer text-center";
+        })
+        .withFailureHandler(function(err) {
+          notifikasi.classList.remove('hidden');
+          notifikasi.className = "mt-4 p-4 rounded-md text-center bg-red-100 text-red-700 font-medium";
+          notifikasi.innerText = "Error Sistem: " + err.message;
+          
+          btnSubmit.disabled = false;
+          btnSubmit.innerText = "Kirim Permintaan Service";
+          btnSubmit.className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md transition duration-200 cursor-pointer text-center";
+        })
+        .simpanPesanan(formObject);
+    }
+  </script>
+</body>
+</html>
